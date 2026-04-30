@@ -1,0 +1,27 @@
+{
+  "home": {
+    "welcome": "Kampa Hoş Geldiniz",
+    "subtitle": "Dışarıda harika bir güne daha hazırız",
+    "campersCount": "{{count}} Kampçı",
+    "todaysPlan": "Günün Planı",
+    "morningAssembly": "Sabah Toplantısı",
+    "morningAssemblyTime": "09:00 - Ana Salon",
+    "morningAssemblyDesc": "Takım tanıtımları ve güvenlik bilgilendirmesi ile açılış töreni",
+    "quickActions": "Hızlı İşlemler",
+    "safetyReminder": "Güvenlik Hatırlatması",
+    "safetyDesc": "Etkinliklerden önce ve sonra her zaman yoklama alın. Acil durum numarası: dahili 911"
+  },
+  "actions": {
+    "children": "Çocuklar",
+    "dailyPlans": "Günlük Planlar",
+    "teamChat": "Ekip Sohbeti",
+    "games": "Oyunlar",
+    "tips": "İpuçları"
+  },
+  "navigation": {
+    "home": "Ana Sayfa",
+    "schedule": "Program",
+    "chat": "Sohbet",
+    "profile": "Profil"
+  }
+}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { createBox, createText, useTheme } from '@shopify/restyle';
+import { useTranslation } from 'react-i18next';
 import { Theme } from '../../ui/theme';
 import GradientBox from '../../ui/components/GradientBox';
 import QuickAction from '../../ui/components/QuickAction';
@@ -20,6 +21,7 @@ const Text = createText<Theme>();
 
 const HomeScreen = ({ navigation }: any) => {
   const theme = useTheme<Theme>();
+  const { t } = useTranslation();
 
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -30,31 +32,31 @@ const HomeScreen = ({ navigation }: any) => {
   const quickActions = [
     {
       icon: <Users size={20} color={theme.colors.textWhite} />,
-      label: 'Children',
+      label: t('actions.children'),
       tab: 'Children', // Route name
       colors: [theme.colors.actionChildrenStart, theme.colors.actionChildrenEnd],
     },
     {
       icon: <Calendar size={20} color={theme.colors.textWhite} />,
-      label: 'Daily Plans',
+      label: t('actions.dailyPlans'),
       tab: 'Schedule',
       colors: [theme.colors.actionPlansStart, theme.colors.actionPlansEnd],
     },
     {
       icon: <MessageCircle size={20} color={theme.colors.textWhite} />,
-      label: 'Team Chat',
+      label: t('actions.teamChat'),
       tab: 'Chat',
       colors: [theme.colors.actionChatStart, theme.colors.actionChatEnd],
     },
     {
       icon: <Gamepad2 size={20} color={theme.colors.textWhite} />,
-      label: 'Games',
+      label: t('actions.games'),
       tab: 'Games',
       colors: [theme.colors.actionGamesStart, theme.colors.actionGamesEnd],
     },
     {
       icon: <BookOpen size={20} color={theme.colors.textWhite} />,
-      label: 'Tips',
+      label: t('actions.tips'),
       tab: 'Tips',
       colors: [theme.colors.actionTipsStart, theme.colors.actionTipsEnd],
     },
@@ -95,10 +97,10 @@ const HomeScreen = ({ navigation }: any) => {
           </Box>
 
           <Text variant="header" color="textWhite" mb="xs">
-            Welcome to Camp
+            {t('home.welcome')}
           </Text>
           <Text color="textWhite" opacity={0.9} mb="l">
-            Ready for another amazing day outdoors
+            {t('home.subtitle')}
           </Text>
 
           <Box flexDirection="row">
@@ -113,7 +115,7 @@ const HomeScreen = ({ navigation }: any) => {
               gap="s"
             >
               <Users size={16} color={theme.colors.textWhite} />
-              <Text color="textWhite" fontSize={14}>48 Campers</Text>
+              <Text color="textWhite" fontSize={14}>{t('home.campersCount', { count: 48 })}</Text>
             </Box>
           </Box>
         </Box>
@@ -121,7 +123,7 @@ const HomeScreen = ({ navigation }: any) => {
 
       {/* Today's Highlight */}
       <Box mb="l">
-        <Text variant="header" fontSize={20} mb="m">Today's Plan</Text>
+        <Text variant="header" fontSize={20} mb="m">{t('home.todaysPlan')}</Text>
         <Box
           backgroundColor="cardPrimaryBackground"
           borderRadius="l"
@@ -138,10 +140,10 @@ const HomeScreen = ({ navigation }: any) => {
             <Calendar size={24} color={theme.colors.textWhite} />
           </GradientBox>
           <Box flex={1}>
-            <Text variant="header" fontSize={18} mb="xs">Morning Assembly</Text>
-            <Text color="textSecondary" fontSize={14}>9:00 AM - Main Hall</Text>
+            <Text variant="header" fontSize={18} mb="xs">{t('home.morningAssembly')}</Text>
+            <Text color="textSecondary" fontSize={14}>{t('home.morningAssemblyTime')}</Text>
             <Text color="textPrimary" mt="s" fontSize={14}>
-              Opening ceremony with team introductions and safety briefing
+              {t('home.morningAssemblyDesc')}
             </Text>
           </Box>
         </Box>
@@ -149,7 +151,7 @@ const HomeScreen = ({ navigation }: any) => {
 
       {/* Quick Actions Grid */}
       <Box mb="l">
-        <Text variant="header" fontSize={20} mb="m">Quick Actions</Text>
+        <Text variant="header" fontSize={20} mb="m">{t('home.quickActions')}</Text>
         <Box flexDirection="row" flexWrap="wrap" style={{ marginHorizontal: -6 }}>
           {quickActions.map((action, index) => (
             <Box key={index} width="50%">
@@ -190,9 +192,9 @@ const HomeScreen = ({ navigation }: any) => {
             <AlertTriangle size={20} color={theme.colors.textWhite} />
           </Box>
           <Box flex={1}>
-            <Text variant="header" fontSize={16} mb="xs" color="textPrimary">Safety Reminder</Text>
+            <Text variant="header" fontSize={16} mb="xs" color="textPrimary">{t('home.safetyReminder')}</Text>
             <Text color="textSecondary" fontSize={14}>
-              Always conduct headcounts before and after activities. Emergency contact: ext. 911
+              {t('home.safetyDesc')}
             </Text>
           </Box>
         </Box>

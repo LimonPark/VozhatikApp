@@ -1,0 +1,27 @@
+{
+  "home": {
+    "welcome": "Welcome to Camp",
+    "subtitle": "Ready for another amazing day outdoors",
+    "campersCount": "{{count}} Campers",
+    "todaysPlan": "Today's Plan",
+    "morningAssembly": "Morning Assembly",
+    "morningAssemblyTime": "9:00 AM - Main Hall",
+    "morningAssemblyDesc": "Opening ceremony with team introductions and safety briefing",
+    "quickActions": "Quick Actions",
+    "safetyReminder": "Safety Reminder",
+    "safetyDesc": "Always conduct headcounts before and after activities. Emergency contact: ext. 911"
+  },
+  "actions": {
+    "children": "Children",
+    "dailyPlans": "Daily Plans",
+    "teamChat": "Team Chat",
+    "games": "Games",
+    "tips": "Tips"
+  },
+  "navigation": {
+    "home": "Home",
+    "schedule": "Schedule",
+    "chat": "Chat",
+    "profile": "Profile"
+  }
+}

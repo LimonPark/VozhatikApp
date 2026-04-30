@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Home, MessageCircle, Calendar, Users } from 'lucide-react-native';
 import { useTheme, createBox, createText } from '@shopify/restyle';
 import { Theme } from '../ui/theme';
+import { useTranslation } from 'react-i18next';
 import HomeScreen from '../features/home/HomeScreen';
 
 // Placeholder components for other screens
@@ -27,6 +28,7 @@ const Tab = createBottomTabNavigator();
 
 const MainNavigator = () => {
   const theme = useTheme<Theme>();
+  const { t } = useTranslation();
 
   return (
     <NavigationContainer>
@@ -59,10 +61,10 @@ const MainNavigator = () => {
           },
         })}
       >
-        <Tab.Screen name="Home" component={HomeScreen} />
-        <Tab.Screen name="Chat" component={ChatScreen} />
-        <Tab.Screen name="Schedule" component={ScheduleScreen} />
-        <Tab.Screen name="Team" component={TeamScreen} />
+        <Tab.Screen name="Home" component={HomeScreen} options={{ tabBarLabel: t('navigation.home') }} />
+        <Tab.Screen name="Chat" component={ChatScreen} options={{ tabBarLabel: t('navigation.chat') }} />
+        <Tab.Screen name="Schedule" component={ScheduleScreen} options={{ tabBarLabel: t('navigation.schedule') }} />
+        <Tab.Screen name="Team" component={TeamScreen} options={{ tabBarLabel: t('navigation.profile') }} />
       </Tab.Navigator>
     </NavigationContainer>
   );
